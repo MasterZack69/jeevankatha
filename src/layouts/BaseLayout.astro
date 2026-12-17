@@ -100,37 +100,34 @@ const pageTitle =
     })
 
     document.addEventListener('click', (e) => {
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
       const link = e.target.closest('a[href]')
       if (!link) return
       if (link.hostname !== location.hostname) return
       if (link.getAttribute('href')?.startsWith('#')) return
       if (link.dataset.noLoader !== undefined) return
       if (link.target && link.target !== '_self') return
-      if (e.metaKey || e.ctrlKey || e.shiftKey) return
       e.preventDefault()
       const href = (link as HTMLAnchorElement).href
       navigateWithLoader(href)
     })
 
-    const NAV_PAGES = ['/', '/quotes', '/credits']
+    const pages = Array.from(document.querySelectorAll<HTMLAnchorElement>('#blog-list a[data-page]'))
 
     window.addEventListener('keydown', (e) => {
       if (!e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return
-      if (location.pathname.startsWith('/blog/')) return
-
-      const current = location.pathname.replace(/\/$/, '') || '/'
-      const idx = NAV_PAGES.indexOf(current)
+      const idx = pages.findIndex((link) => link.getAttribute('aria-current') === 'page')
       if (idx === -1) return
 
-      const prev = (idx - 1 + NAV_PAGES.length) % NAV_PAGES.length
-      const next = (idx + 1) % NAV_PAGES.length
+      const prev = (idx - 1 + pages.length) % pages.length
+      const next = (idx + 1) % pages.length
 
       if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
         e.preventDefault()
-        navigateWithLoader(NAV_PAGES[prev])
+        pages[prev].click()
       } else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
         e.preventDefault()
-        navigateWithLoader(NAV_PAGES[next])
+        pages[next].click()
       }
     }, { capture: true })
   </script>

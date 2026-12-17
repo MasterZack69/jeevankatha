@@ -79,6 +79,26 @@ html[data-theme='dark'] {
   color-scheme: dark;
 }
 
+// Capture the final colors of each theme without individual controls fading underneath.
+html.switching-theme * {
+  transition: none !important;
+}
+
+html.switching-theme::view-transition-old(root),
+html.switching-theme::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html.switching-theme::view-transition-new(root) {
+  animation: reveal-theme 650ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@keyframes reveal-theme {
+  from { clip-path: circle(0 at var(--theme-origin)); }
+  to { clip-path: circle(var(--theme-radius) at var(--theme-origin)); }
+}
+
 // Progressive reading scale: A- / A+ step through levels, A resets to 3
 html[data-fontsize='0'] {
   --prose-size: 0.78125rem;
@@ -185,10 +205,11 @@ a {
   width: 100%;
   max-width: 46rem;
   margin: 0 auto;
-  padding: 2.5rem 1.5rem 4rem;
+  padding: clamp(1.25rem, 10svh - 2.75rem, 2.5rem) clamp(1rem, 5vw, 1.5rem) 4rem;
+  overflow-wrap: anywhere;
 
   @media (min-width: 768px) {
-    padding: 3.5rem 2.5rem 5rem;
+    padding: clamp(1.25rem, 10svh - 2.75rem, 3.5rem) 2.5rem 5rem;
   }
 }
 

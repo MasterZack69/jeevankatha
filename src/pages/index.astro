@@ -21,7 +21,7 @@ const earlier = rest.slice(0, 2)
     alt=""
     class="hero-image"
     widths={[320, 480, 640, 736]}
-    sizes="(min-width: 768px) 41rem, calc(100vw - 3rem)"
+    sizes="(min-width: 900px) min(100vw - 23.5rem, clamp(41rem, min(42vw, 100svh), 46rem)), (min-width: 768px) 41rem, calc(100vw - clamp(2rem, 10vw, 3rem))"
     loading="eager"
     fetchpriority="high"
   />
@@ -38,7 +38,6 @@ const earlier = rest.slice(0, 2)
           </time>
           <h3 class="latest-title">{latest.title}</h3>
           <p class="latest-excerpt">{latest.excerpt}</p>
-          <span class="card-meta">Read entry &rarr;</span>
         </a>
       </section>
     )
@@ -73,10 +72,16 @@ const earlier = rest.slice(0, 2)
 </BaseLayout>
 
 <style lang="scss">
+  :global(.content):has(.hero) {
+    container-type: inline-size;
+    max-width: calc(5rem + clamp(41rem, min(42vw, 100svh), 46rem));
+  }
+
   .hero {
     display: flex;
     flex-direction: column;
-    gap: 0.625rem;
+    gap: clamp(0.375rem, 1svh, 0.625rem);
+    margin-bottom: 0.75rem;
   }
 
   .hero-eyebrow {
@@ -106,7 +111,10 @@ const earlier = rest.slice(0, 2)
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 3 / 4;
+    // Reserve space for the header and intro, but keep the whole mark in the crop.
+    max-height: max(64cqw, 100svh - 17rem);
+    object-fit: cover;
+    object-position: 50% 58%;
     border-radius: var(--radius);
     margin-bottom: 2.5rem;
     border: 1px solid var(--border);
@@ -129,7 +137,7 @@ const earlier = rest.slice(0, 2)
     display: flex;
     flex-direction: column;
     gap: 0.625rem;
-    padding: 1.75rem;
+    padding: clamp(1rem, 4vw, 1.75rem);
     border: 1px solid var(--border);
     border-radius: var(--radius);
     background-color: var(--surface);
@@ -165,10 +173,6 @@ const earlier = rest.slice(0, 2)
     color: var(--accent);
   }
 
-  .card-meta {
-    font-size: 0.8125rem;
-    color: var(--muted);
-  }
 
   .archive-list {
     list-style: none;
@@ -183,7 +187,7 @@ const earlier = rest.slice(0, 2)
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
-    padding: 1.25rem 1.5rem;
+    padding: 1.25rem clamp(1rem, 4vw, 1.5rem);
     border: 1px solid var(--border);
     border-radius: var(--radius);
     background-color: var(--surface);

@@ -104,12 +104,39 @@ const { showFontSize = false, hideSidebar = false } = Astro.props
 
   // --- Theme toggle ---
   const themeBtn = document.getElementById('theme-toggle')
-  themeBtn?.addEventListener('click', () => {
+  let themeTransition: ViewTransition | undefined
+
+  function toggleTheme() {
     const next = root.dataset.theme === 'dark' ? 'light' : 'dark'
     root.dataset.theme = next
     try {
       localStorage.setItem('jk-theme', next)
     } catch {}
+  }
+
+  themeBtn?.addEventListener('click', () => {
+    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      toggleTheme()
+      return
+    }
+
+    const { left, top, width, height } = themeBtn.getBoundingClientRect()
+    const x = left + width / 2
+    const y = top + height / 2
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))
+
+    root.classList.add('switching-theme')
+    root.style.setProperty('--theme-origin', `${x}px ${y}px`)
+    root.style.setProperty('--theme-radius', `${radius}px`)
+    const transition = document.startViewTransition(toggleTheme)
+    themeTransition = transition
+    transition.finished.then(() => {
+      if (themeTransition !== transition) return
+      themeTransition = undefined
+      root.classList.remove('switching-theme')
+      root.style.removeProperty('--theme-origin')
+      root.style.removeProperty('--theme-radius')
+    })
   })
 
   // --- Sidebar toggle ---

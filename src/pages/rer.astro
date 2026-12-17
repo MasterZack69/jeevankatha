@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+
+export const title = 'Ripper, Encoder, Remuxer'
+const description = "MasterZack's personally curated choice for groups"
+---
+
+<BaseLayout title={title} description={description}>
+  <section>
+    <h1>{title}</h1>
+    <p>{description}</p>
+    <ul>
+      <li>
+        FraMeSToR, KRaLiMaRKo, WiLDCAT, EPSiLON, CiNEPHiLES, BLURANiUM, PiRAMiDHEAD (for remux)
+      </li>
+      <li>
+        ZoroSenpai, LoRD, CtrlHD, ATELiER, MainFrame, c0kE, E.N.D, D-Z0N3, TayTo, ZQ, decibeL, PTer,
+        YURASUKA, MTBB (for 1080p encodes because i do not have 4k screen *cries)
+      </li>
+      <li>
+        FLUX, HONE, NTb, Kitsune, ShiNobi, RAWR, playWEB, BYNDR, DUDU, Spidey, GPRS, ToonsHub,
+        SubsPlease, Erai-raws (for webdl, mostly all webdl are same because they are just downloads of a
+        stream, but depending on device, country or luck sometimes the quality of the stream received
+        differs and depending upon the release group, metadata differs too)
+      </li>
+      <li>
+        MA &gt; AMZN &gt; DSNP &gt; iTunes &gt; NF &gt; CRAVE &gt; HMAX (OTT streams ranked in order.
+        iTunes through Apple TV is the best but that stream cannot be captured. Netflix does better
+        encoding on its exclusive content so even at low bitrate they will look pretty good. OTTs which
+        are not mentioned here have shit quality. If BCORE web-dl is available then fuck all ott and
+        maybe fuck some blurays too. All the otts adjust their quality time to time to save cost so the
+        order is not absolute for eternity)
+      </li>
+      <li>
+        edge2020, iVy, hallowed, DarQ HONE, QxR, PSA, Judas, EMBER, dedsec (storage friendly)
+      </li>
+    </ul>
+  </section>
+</BaseLayout>
+
+<style lang="scss">
+  h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 600;
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+  }
+
+  p, ul {
+    font-size: 1.0625rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  ul {
+    margin-top: 1rem;
+    padding-left: 1.25em;
+
+    li + li {
+      margin-top: 0.75rem;
+    }
+  }
+</style>

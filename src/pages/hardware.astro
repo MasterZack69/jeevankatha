@@ -1,15 +1,30 @@
+---
 import BaseLayout from '../layouts/BaseLayout.astro'
 ---
 
 <BaseLayout title="Hardware">
-  <section class="hardware-page">
+  <section>
     <h1 class="hardware-heading">Hardware</h1>
-    <p class="hardware-placeholder">Stuff I own...</p>
+    <p class="hardware-intro">Stuff I own...</p>
+    <ul class="hardware-list">
+      <li>
+        <a href="https://psref.lenovo.com/Detail/LOQ_15ARP9?M=83JC00JYIN">LOQ 15ARP9 (R7 7435HS, RTX 4050)</a>
+      </li>
+      <li>
+        <a href="https://m.gsmarena.com/motorola_edge_20_fusion-11056.php">Kyoto (mt6853)</a>
+      </li>
+      <li>
+        <a href="https://kiwiears.com/products/kiwi-ears-cadenza?_pos=1&_sid=bd74b0b69&_ss=r">Kiwi Ears Cadenza (Beryllium Driver)</a>
+      </li>
+      <li>
+        <a href="https://conceptkart.com/products/audiocular-d10-cx31993-type-c-to-3-5mm-portable-dac-dongle">Audiocular D10 (CX31993)</a>
+      </li>
+    </ul>
   </section>
 </BaseLayout>
 
 <style lang="scss">
-  .hardware-heading-heading {
+  .hardware-heading {
     font-family: var(--font-serif);
     font-size: clamp(1.75rem, 4vw, 2.5rem);
     font-weight: 600;
@@ -17,9 +32,19 @@ import BaseLayout from '../layouts/BaseLayout.astro'
     margin-bottom: 1.5rem;
   }
 
-  .hardware-placeholder {
+  .hardware-intro,
+  .hardware-list {
     font-size: 1.0625rem;
     color: var(--muted);
     line-height: 1.6;
+  }
+
+  .hardware-list {
+    margin-top: 1rem;
+    padding-left: 1.25em;
+
+    li + li {
+      margin-top: 0.75rem;
+    }
   }
 </style>
