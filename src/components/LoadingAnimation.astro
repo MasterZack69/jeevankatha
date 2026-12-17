@@ -41,6 +41,10 @@ const { hideSidebar = false } = Astro.props
     opacity: 1;
   }
 
+  .loader-overlay:not(.is-visible) .loader-scene {
+    display: none;
+  }
+
   .loader-scene {
     position: relative;
     width: 5rem;

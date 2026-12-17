@@ -77,39 +77,37 @@ const pageTitle =
     </div>
   <script>
     const loader = document.getElementById('loader')
-    let navigationTimer = 0
+    let loaderTimer = 0
 
-    function showLoader() {
-      if (!loader) return
-      loader.classList.add('is-visible')
-      loader.setAttribute('aria-hidden', 'false')
-    }
-
-    function navigateWithLoader(href) {
-      showLoader()
-      window.clearTimeout(navigationTimer)
-      navigationTimer = window.setTimeout(() => {
-        location.href = href
-      }, 120)
-    }
-
-    window.addEventListener('pageshow', () => {
+    function hideLoader() {
+      window.clearTimeout(loaderTimer)
       loader?.classList.remove('is-visible')
       loader?.setAttribute('aria-hidden', 'true')
-      window.clearTimeout(navigationTimer)
+    }
+
+    window.addEventListener('pagehide', hideLoader)
+    window.addEventListener('pageshow', hideLoader)
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') hideLoader()
     })
 
-    document.addEventListener('click', (e) => {
+    // Leave navigation to the browser. Only the visual feedback needs a timer.
+    window.addEventListener('click', (e) => {
       if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
-      const link = e.target.closest('a[href]')
-      if (!link) return
-      if (link.hostname !== location.hostname) return
-      if (link.getAttribute('href')?.startsWith('#')) return
-      if (link.dataset.noLoader !== undefined) return
+      if (!(e.target instanceof Element)) return
+      const link = e.target.closest<HTMLAnchorElement>('a[href]')
+      if (!link || link.origin !== location.origin) return
+      if (link.hasAttribute('download') || link.dataset.noLoader !== undefined) return
       if (link.target && link.target !== '_self') return
-      e.preventDefault()
-      const href = (link as HTMLAnchorElement).href
-      navigateWithLoader(href)
+      if (link.pathname === location.pathname && link.search === location.search) return
+
+      hideLoader()
+      loaderTimer = window.setTimeout(() => {
+        loader?.classList.add('is-visible')
+        loader?.setAttribute('aria-hidden', 'false')
+        // Canceled requests and 204 responses can leave this document active.
+        loaderTimer = window.setTimeout(hideLoader, 3000)
+      }, 200)
     })
 
     const pages = Array.from(document.querySelectorAll<HTMLAnchorElement>('#blog-list a[data-page]'))
